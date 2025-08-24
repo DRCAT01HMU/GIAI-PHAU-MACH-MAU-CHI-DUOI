@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Giải Phẫu Mạch Máu Chi Dưới</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- 
+    Infographic Plan Summary
+    Narrative: Follow the flow of blood down the lower limb's arterial system, highlight key clinical points, and then follow the venous return, concluding with common pathologies.
+    Structure:
+    1.  Header & Introduction: Title and a simplified flowchart of the main arterial pathway.
+    2.  Arterial System Deep Dive: Focus on Femoral, Popliteal arteries, and critical anastomoses using charts and diagrams.
+    3.  Clinical Pulse Points: A clear, organized grid showing how to locate key pulses.
+    4.  Venous System Exploration: Explain the dual system (superficial/deep) and the clinical significance of the Great Saphenous Vein.
+    5.  Common Pathologies: A summary of DVT, PAD, and Venous Insufficiency in a card-based layout.
+    
+    Visualization Choices:
+    - Main Arterial Path (Flowchart): Goal: Organize. Method: HTML/CSS styled divs. Justification: Simple, clear overview without complex libraries, adhering to NO SVG/Mermaid constraint.
+    - Thigh Blood Supply (Donut Chart): Goal: Compare (Composition). Method: Chart.js. Justification: Ideal for showing the dominant role of the deep femoral artery.
+    - Common Injury Sites (Bar Chart): Goal: Compare. Method: Chart.js. Justification: Best for comparing frequencies across different categories (arteries).
+    - Venous Return Ratio (Stacked Bar Chart): Goal: Compare (Composition). Method: Chart.js. Justification: Excellent for showing the proportion of return from deep vs. superficial systems.
+    - Diagrams (Anastomosis, Varicose Vein Path): Goal: Organize/Relationships. Method: HTML/CSS. Justification: Custom, lightweight diagrams built with divs and borders to comply with NO SVG constraint.
+    - Lists/Grids (Pulse Points, Pathologies): Goal: Organize. Method: HTML/CSS. Justification: Clean, readable presentation for categorized information.
+    
+    Chosen Color Palette: Energetic & Playful
+    - #0d4a6d (Dark Blue)
+    - #246e8f (Medium Blue)
+    - #4fa0c2 (Bright Blue)
+    - #ff6b6b (Coral Red - Accent)
+    - #f9c74f (Yellow - Accent)
+    - #f8f9fa (Light Gray - Background)
+    - #343a40 (Dark Gray - Text)
+
+    Constraint Confirmation:
+    - NEITHER Mermaid JS NOR SVG were used in this output. All diagrams and charts are rendered using either pure HTML/CSS with Tailwind or the HTML5 Canvas element via Chart.js.
+    -->
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f8f9fa;
+        }
+        .chart-container {
+            position: relative;
+            margin: auto;
+            height: 350px;
+            width: 100%;
+            max-width: 450px;
+        }
+        .flow-line {
+            position: relative;
+            border-left: 3px dashed #4fa0c2;
+            margin-left: 50%;
+            padding-left: 20px;
+        }
+        .flow-line:before {
+            content: '▼';
+            position: absolute;
+            left: -12px;
+            bottom: -15px;
+            color: #4fa0c2;
+            font-size: 1.2rem;
+        }
+        .flow-item {
+            position: relative;
+            left: -50%;
+            width: 100%;
+        }
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+        }
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .pulse-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            background-color: #eaf5fa;
+            color: #246e8f;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-[#343a40]">
+
+    <div class="container mx-auto p-4 md:p-8">
+        
+        <header class="text-center mb-16">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#0d4a6d] to-[#4fa0c2] mb-3">Hành Trình Mạch Máu Chi Dưới</h1>
+            <p class="text-lg text-[#246e8f]">Từ Giải Phẫu Cơ Bản đến Ứng Dụng Lâm Sàng</p>
+        </header>
+
+        <main>
+            <section id="arterial-overview" class="mb-20 fade-in-section">
+                <div class="bg-white p-8 rounded-xl shadow-lg text-center">
+                    <h2 class="text-3xl font-bold text-[#0d4a6d] mb-4">Tổng Quan Dòng Chảy Động Mạch</h2>
+                    <p class="max-w-3xl mx-auto mb-10 text-gray-600">Hệ thống động mạch chi dưới là một mạng lưới liên tục, bắt nguồn từ động mạch chậu ngoài, đảm bảo cung cấp máu giàu oxy cho toàn bộ chi. Sơ đồ dưới đây minh họa con đường chính của dòng chảy này.</p>
+                    <div class="relative py-4">
+                        <div class="flow-item bg-gradient-to-br from-[#246e8f] to-[#4fa0c2] text-white p-3 rounded-lg shadow-md w-1/2 mx-auto">ĐM Chậu Ngoài</div>
+                        <div class="h-16 flow-line"></div>
+                        <div class="flow-item bg-gradient-to-br from-[#246e8f] to-[#4fa0c2] text-white p-3 rounded-lg shadow-md w-1/2 mx-auto">ĐM Đùi</div>
+                        <div class="h-16 flow-line"></div>
+                        <div class="flow-item bg-gradient-to-br from-[#246e8f] to-[#4fa0c2] text-white p-3 rounded-lg shadow-md w-1/2 mx-auto">ĐM Khoeo</div>
+                        <div class="h-16 flow-line"></div>
+                        <div class="flow-item bg-gradient-to-br from-[#246e8f] to-[#4fa0c2] text-white p-3 rounded-lg shadow-md w-1/2 mx-auto">ĐM Chày (Trước & Sau)</div>
+                        <div class="h-16 flow-line"></div>
+                        <div class="flow-item bg-gradient-to-br from-[#246e8f] to-[#4fa0c2] text-white p-3 rounded-lg shadow-md w-1/2 mx-auto">Cung Gan Chân</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="arterial-system" class="mb-20 fade-in-section">
+                <h2 class="text-4xl font-bold text-center text-[#0d4a6d] mb-12">Hệ Thống Động Mạch: Dòng Chảy Nuôi Dưỡng</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <div class="bg-white p-6 rounded-xl shadow-lg lg:col-span-2">
+                        <h3 class="text-xl font-bold text-[#246e8f] mb-3">Động Mạch Đùi: Cửa Ngõ Của Chi Dưới</h3>
+                        <p class="mb-4 text-gray-600">Là nhánh chính, động mạch đùi không chỉ cấp máu mà còn là điểm truy cập quan trọng trong can thiệp tim mạch. Nhánh lớn nhất của nó, động mạch đùi sâu, là nguồn cấp máu chủ yếu cho các cơ vùng đùi.</p>
+                        <div class="chart-container mx-auto">
+                            <canvas id="femoralArteryChart"></canvas>
+                        </div>
+                        <p class="text-center text-sm text-gray-500 mt-2">Biểu đồ thể hiện vai trò cấp máu tương đối cho cơ vùng đùi.</p>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-[#246e8f] mb-3">Tuần Hoàn Bàng Hệ: Mạng Lưới An Toàn</h3>
+                        <p class="mb-4 text-gray-600">Các vòng nối quanh khớp háng và gối là hệ thống "đường tắt" tự nhiên, đảm bảo tưới máu cho chi ngay cả khi động mạch chính bị hẹp hoặc tắc.</p>
+                        <div class="space-y-4 mt-8">
+                            <div class="border-l-4 border-[#ff6b6b] pl-4 py-2 bg-red-50 rounded-r-lg">
+                                <h4 class="font-semibold">Vòng Nối Chữ Thập (Quanh Háng)</h4>
+                                <p class="text-sm text-gray-500">Nối hệ thống chậu trong và đùi.</p>
+                            </div>
+                            <div class="border-l-4 border-[#f9c74f] pl-4 py-2 bg-yellow-50 rounded-r-lg">
+                                <h4 class="font-semibold">Mạng Mạch Khớp Gối</h4>
+                                <p class="text-sm text-gray-500">Nối động mạch đùi, khoeo và chày.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg md:col-span-2 lg:col-span-3">
+                         <h3 class="text-xl font-bold text-[#246e8f] mb-3 text-center">Các Vị Trí Tổn Thương Động Mạch Phổ Biến</h3>
+                         <p class="text-center max-w-3xl mx-auto mb-4 text-gray-600">Động mạch khoeo đặc biệt dễ bị tổn thương trong các chấn thương trật khớp gối do vị trí bị cố định của nó. Đây là một cấp cứu ngoại khoa mạch máu.</p>
+                        <div class="chart-container mx-auto" style="height:300px;">
+                            <canvas id="injuryRiskChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section id="pulse-points" class="mb-20 fade-in-section">
+                <h2 class="text-4xl font-bold text-center text-[#0d4a6d] mb-12">Mạch Đập Sự Sống: Các Điểm Bắt Mạch Lâm Sàng</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                        <div class="pulse-icon">Bẹn</div>
+                        <h3 class="font-bold text-lg text-[#246e8f]">Động Mạch Đùi</h3>
+                        <p class="text-sm text-gray-600">Dưới điểm giữa dây chằng bẹn.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                        <div class="pulse-icon">Gối</div>
+                        <h3 class="font-bold text-lg text-[#246e8f]">Động Mạch Khoeo</h3>
+                        <p class="text-sm text-gray-600">Trong hố khoeo, gối gấp nhẹ, khó bắt.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                        <div class="pulse-icon">Cổ</div>
+                        <h3 class="font-bold text-lg text-[#246e8f]">Động Mạch Chày Sau</h3>
+                        <p class="text-sm text-gray-600">Phía sau mắt cá trong.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg text-center transform hover:scale-105 transition-transform duration-300">
+                        <div class="pulse-icon">Mu</div>
+                        <h3 class="font-bold text-lg text-[#246e8f]">Động Mạch Mu Chân</h3>
+                        <p class="text-sm text-gray-600">Trên mu chân, ngoài gân duỗi ngón cái.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="venous-system" class="mb-20 fade-in-section">
+                <h2 class="text-4xl font-bold text-center text-[#0d4a6d] mb-12">Hệ Thống Tĩnh Mạch: Dòng Về Của Sự Sống</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-[#246e8f] mb-3">Hai Hệ Thống, Một Dòng Chảy</h3>
+                        <p class="mb-4 text-gray-600">Máu trở về tim qua hai hệ thống chính: nông và sâu. Hệ thống sâu đảm nhận phần lớn công việc, được hỗ trợ bởi "bơm cơ" cẳng chân.</p>
+                        <div class="chart-container mx-auto" style="height:300px;">
+                            <canvas id="venousReturnChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg">
+                        <h3 class="text-xl font-bold text-[#246e8f] mb-3">Tĩnh Mạch Hiển Lớn: Tài Nguyên Vô Giá</h3>
+                        <p class="mb-4 text-gray-600">Là tĩnh mạch dài nhất cơ thể, nó không chỉ quan trọng trong hệ tuần hoàn mà còn là nguồn vật liệu ghép nối quý giá cho phẫu thuật tim và mạch máu ngoại vi.</p>
+                        <div class="text-center my-4 bg-gradient-to-r from-red-50 to-yellow-50 p-4 rounded-lg">
+                            <div class="text-6xl font-extrabold text-[#ff6b6b]">>100 cm</div>
+                            <p class="text-gray-500 font-semibold">CHIỀU DÀI TRUNG BÌNH</p>
+                        </div>
+                        <h4 class="font-semibold mt-6 mb-2">Cơ Chế Suy Van Tĩnh Mạch Xuyên:</h4>
+                        <div class="flex items-center justify-center space-x-2 text-sm p-3 bg-gray-100 rounded-lg">
+                            <span class="bg-[#0d4a6d] text-white px-3 py-1 rounded-full shadow-md">Hệ Sâu</span>
+                            <span class="text-2xl text-[#ff6b6b] font-bold">→</span>
+                             <div class="text-center">
+                                <span class="block font-bold text-[#ff6b6b]">Van Hỏng</span>
+                                <span class="block text-xs">(Máu trào ngược)</span>
+                            </div>
+                            <span class="text-2xl text-[#ff6b6b] font-bold">→</span>
+                            <span class="bg-[#4fa0c2] text-white px-3 py-1 rounded-full shadow-md">Hệ Nông</span>
+                        </div>
+                        <p class="text-center text-xs mt-2 text-gray-500">Dẫn đến tăng áp lực và giãn tĩnh mạch.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="pathologies" class="mb-8 fade-in-section">
+                <h2 class="text-4xl font-bold text-center text-[#0d4a6d] mb-12">Các Bệnh Lý Lâm Sàng Thường Gặp</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <div class="bg-white border-t-8 border-[#ff6b6b] p-6 rounded-xl shadow-lg">
+                        <h3 class="font-bold text-lg text-[#0d4a6d] mb-2">Huyết Khối Tĩnh Mạch Sâu (DVT)</h3>
+                        <p class="text-sm text-gray-600">Sự hình thành cục máu đông trong tĩnh mạch sâu, thường ở cẳng chân. Nguy cơ lớn nhất là cục máu đông di chuyển lên phổi gây thuyên tắc phổi, đe dọa tính mạng.</p>
+                    </div>
+                    <div class="bg-white border-t-8 border-[#f9c74f] p-6 rounded-xl shadow-lg">
+                        <h3 class="font-bold text-lg text-[#0d4a6d] mb-2">Bệnh Động Mạch Ngoại Biên (PAD)</h3>
+                        <p class="text-sm text-gray-600">Do xơ vữa làm hẹp lòng động mạch, giảm tưới máu đến chi. Triệu chứng điển hình là "đau cách hồi" - đau bắp chân khi đi bộ và giảm khi nghỉ ngơi.</p>
+                    </div>
+                    <div class="bg-white border-t-8 border-[#4fa0c2] p-6 rounded-xl shadow-lg md:col-span-2 lg:col-span-1">
+                        <h3 class="font-bold text-lg text-[#0d4a6d] mb-2">Suy Giãn Tĩnh Mạch</h3>
+                        <p class="text-sm text-gray-600">Sự suy yếu của các van tĩnh mạch khiến máu trào ngược từ hệ sâu ra hệ nông, gây ứ trệ, giãn tĩnh mạch, phù và có thể gây loét da ở giai đoạn muộn.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-20 pt-8 border-t border-gray-300">
+            <p class="text-md font-semibold text-gray-700">Dữ liệu được biên soạn bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội</p>
+            <p class="text-xs text-gray-400 mt-2">Thông tin chỉ mang tính chất tham khảo, không thay thế cho chẩn đoán y khoa chuyên nghiệp.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                  return label.join(' ');
+                                } else {
+                                  return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const femoralArteryCtx = document.getElementById('femoralArteryChart').getContext('2d');
+            new Chart(femoralArteryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Động mạch đùi sâu', 'Động mạch đùi nông'],
+                    datasets: [{
+                        label: 'Nguồn cấp máu cho cơ đùi',
+                        data: [75, 25],
+                        backgroundColor: ['#246e8f', '#a9c5d8'],
+                        borderColor: '#ffffff',
+                        borderWidth: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '60%',
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        legend: {
+                            position: 'bottom',
+                        },
+                        title: {
+                            display: true,
+                            text: 'Phân Bố Cấp Máu Tương Đối Cho Cơ Vùng Đùi',
+                            color: '#0d4a6d',
+                            font: { size: 14 }
+                        }
+                    }
+                }
+            });
+
+            const injuryRiskCtx = document.getElementById('injuryRiskChart').getContext('2d');
+            new Chart(injuryRiskCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['ĐM Khoeo (Trật khớp gối)', 'ĐM Đùi (Gãy xương đùi)', 'ĐM Chày (Gãy cẳng chân)'],
+                    datasets: [{
+                        label: 'Tần suất tổn thương tương đối (%)',
+                        data: [40, 35, 25],
+                        backgroundColor: ['#ff6b6b', '#f9c74f', '#4fa0c2'],
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { beginAtZero: true, max: 50 }
+                    },
+                    plugins: {
+                         ...tooltipTitleCallback.plugins,
+                        legend: { display: false },
+                    }
+                }
+            });
+
+            const venousReturnCtx = document.getElementById('venousReturnChart').getContext('2d');
+            new Chart(venousReturnCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Dòng Về Tĩnh Mạch'],
+                    datasets: [
+                        { label: 'Hệ Sâu', data: [90], backgroundColor: '#0d4a6d' },
+                        { label: 'Hệ Nông', data: [10], backgroundColor: '#4fa0c2' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y',
+                    scales: {
+                        x: { stacked: true, ticks: { callback: function(value) {return value + "%"} } },
+                        y: { stacked: true }
+                    },
+                    plugins: {
+                        ...tooltipTitleCallback.plugins,
+                        title: { display: true, text: 'Tỷ Lệ Dòng Máu Trở Về (%)', color: '#0d4a6d', font: { size: 14 } },
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+
+            const sections = document.querySelectorAll('.fade-in-section');
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+
+</body>
+</html>
